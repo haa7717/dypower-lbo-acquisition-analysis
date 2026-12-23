@@ -59,7 +59,7 @@
  "UT": 70,
  "RS": 71,
  "OV": 72,
- "ST0": 57,
+ "ST0": 59,
  "DB": {
   "ebitda": 7,
   "tax0": 8,
@@ -207,9 +207,26 @@
   "rs_cure": 70,
   "rs_min": 71,
   "pt": 75,
-  "xc": 80
+  "xc": 80,
+  "fx": 87,
+  "mn": 95
  },
  "CA5": 53,
+ "CX7": {
+  "o1": 63,
+  "o2": 64,
+  "c1": 65,
+  "c2": 66,
+  "d1": 69,
+  "d2": 70,
+  "d": 71,
+  "dx": 72,
+  "p": 73,
+  "ro1": 76,
+  "ro2": 77,
+  "rp1": 78,
+  "rp2": 79
+ },
  "CAR": {
   "dom0": 6,
   "for0": 7,
@@ -274,23 +291,27 @@
   "v_op": 16,
   "v_int": 17,
   "v_wht": 18,
-  "v_side": 19,
-  "v_fee": 20,
-  "v_ex": 21,
-  "tot": 22,
-  "ref": 23,
-  "diff": 24,
-  "m_c0": 27,
-  "m_tl": 28,
-  "m_c1": 29
+  "v_disc": 19,
+  "v_side": 20,
+  "v_fee": 21,
+  "v_ex": 22,
+  "tot": 23,
+  "ref": 24,
+  "diff": 25,
+  "ev_a": 28,
+  "ev_b": 29,
+  "ev_c": 30,
+  "m_c0": 33,
+  "m_tl": 34,
+  "m_c1": 35
  },
  "SR0": 5,
  "DR0": 18,
  "NP": 6,
  "CK": [
   5,
-  43,
-  45
+  46,
+  48
  ],
  "SM": {
   "d0": 6,
@@ -322,6 +343,308 @@
   "capp": "C22",
   "R_s1": "F22",
   "t0": 25
+ },
+ "XOV": {
+  "Case_Engine!193": {
+   "fxd": "Sensitivity!$B$87",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Case_Engine!194": {
+   "fxd": "Sensitivity!$B$87",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Case_Engine!195": {
+   "fxd": "Sensitivity!$B$87",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!859": {
+   "fxd": "Sensitivity!$B$87",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!860": {
+   "fxd": "Sensitivity!$B$87",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!861": {
+   "fxd": "Sensitivity!$B$87",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!862": {
+   "fxd": "Sensitivity!$B$87",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!863": {
+   "fxd": "Sensitivity!$B$87",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!864": {
+   "fxd": "Sensitivity!$B$87",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!865": {
+   "fxd": "Sensitivity!$B$87",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!866": {
+   "fxd": "Sensitivity!$B$87",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!867": {
+   "fxd": "Sensitivity!$B$87",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!868": {
+   "fxd": "Sensitivity!$B$87",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!869": {
+   "fxd": "Sensitivity!$B$87",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!870": {
+   "fxd": "Sensitivity!$B$87",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!871": {
+   "fxd": "Sensitivity!$B$87",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!872": {
+   "fxd": "Sensitivity!$B$87",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Case_Engine!196": {
+   "fxd": "Sensitivity!$B$87",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Case_Engine!197": {
+   "fxd": "Sensitivity!$B$88",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Case_Engine!198": {
+   "fxd": "Sensitivity!$B$88",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Case_Engine!199": {
+   "fxd": "Sensitivity!$B$88",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!873": {
+   "fxd": "Sensitivity!$B$88",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!874": {
+   "fxd": "Sensitivity!$B$88",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!875": {
+   "fxd": "Sensitivity!$B$88",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!876": {
+   "fxd": "Sensitivity!$B$88",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!877": {
+   "fxd": "Sensitivity!$B$88",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!878": {
+   "fxd": "Sensitivity!$B$88",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!879": {
+   "fxd": "Sensitivity!$B$88",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!880": {
+   "fxd": "Sensitivity!$B$88",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!881": {
+   "fxd": "Sensitivity!$B$88",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!882": {
+   "fxd": "Sensitivity!$B$88",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!883": {
+   "fxd": "Sensitivity!$B$88",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!884": {
+   "fxd": "Sensitivity!$B$88",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!885": {
+   "fxd": "Sensitivity!$B$88",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!886": {
+   "fxd": "Sensitivity!$B$88",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Case_Engine!200": {
+   "fxd": "Sensitivity!$B$88",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Case_Engine!201": {
+   "fxd": "Sensitivity!$B$89",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Case_Engine!202": {
+   "fxd": "Sensitivity!$B$89",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Case_Engine!203": {
+   "fxd": "Sensitivity!$B$89",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!887": {
+   "fxd": "Sensitivity!$B$89",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!888": {
+   "fxd": "Sensitivity!$B$89",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!889": {
+   "fxd": "Sensitivity!$B$89",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!890": {
+   "fxd": "Sensitivity!$B$89",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!891": {
+   "fxd": "Sensitivity!$B$89",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!892": {
+   "fxd": "Sensitivity!$B$89",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!893": {
+   "fxd": "Sensitivity!$B$89",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!894": {
+   "fxd": "Sensitivity!$B$89",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!895": {
+   "fxd": "Sensitivity!$B$89",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!896": {
+   "fxd": "Sensitivity!$B$89",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!897": {
+   "fxd": "Sensitivity!$B$89",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!898": {
+   "fxd": "Sensitivity!$B$89",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!899": {
+   "fxd": "Sensitivity!$B$89",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!900": {
+   "fxd": "Sensitivity!$B$89",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Case_Engine!204": {
+   "fxd": "Sensitivity!$B$89",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Case_Engine!205": {
+   "fxd": "Sensitivity!$B$90",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Case_Engine!206": {
+   "fxd": "Sensitivity!$B$90",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Case_Engine!207": {
+   "fxd": "Sensitivity!$B$90",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!901": {
+   "fxd": "Sensitivity!$B$90",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!902": {
+   "fxd": "Sensitivity!$B$90",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!903": {
+   "fxd": "Sensitivity!$B$90",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!904": {
+   "fxd": "Sensitivity!$B$90",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!905": {
+   "fxd": "Sensitivity!$B$90",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!906": {
+   "fxd": "Sensitivity!$B$90",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!907": {
+   "fxd": "Sensitivity!$B$90",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!908": {
+   "fxd": "Sensitivity!$B$90",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!909": {
+   "fxd": "Sensitivity!$B$90",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!910": {
+   "fxd": "Sensitivity!$B$90",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!911": {
+   "fxd": "Sensitivity!$B$90",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!912": {
+   "fxd": "Sensitivity!$B$90",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!913": {
+   "fxd": "Sensitivity!$B$90",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Solver!914": {
+   "fxd": "Sensitivity!$B$90",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Case_Engine!208": {
+   "fxd": "Sensitivity!$B$90",
+   "mrec": "Assumptions!$C$69"
+  },
+  "Case_Engine!209": {
+   "fxd": "Assumptions!$C$68",
+   "mrec": "1"
+  },
+  "Case_Engine!210": {
+   "fxd": "Assumptions!$C$68",
+   "mrec": "0"
+  },
+  "Case_Engine!211": {
+   "fxd": "Assumptions!$C$68",
+   "mrec": "0"
+  }
  },
  "AS": {
   "sel": "Assumptions!$C$6",
@@ -365,13 +688,15 @@
   "life": "Assumptions!$C$62",
   "sd": "Assumptions!$C$66",
   "wht": "Assumptions!$C$67",
-  "r_dy": "Assumptions!$C$81",
-  "e_dy": "Assumptions!$C$82",
-  "r_dya": "Assumptions!$C$83",
-  "e_dya": "Assumptions!$C$84",
-  "v_dya": "Assumptions!$C$85",
-  "v_stk": "Assumptions!$C$86",
-  "lend": "Assumptions!$C$87",
+  "fxd": "Assumptions!$C$68",
+  "mrec": "Assumptions!$C$69",
+  "r_dy": "Assumptions!$C$84",
+  "e_dy": "Assumptions!$C$85",
+  "r_dya": "Assumptions!$C$86",
+  "e_dya": "Assumptions!$C$87",
+  "v_dya": "Assumptions!$C$88",
+  "v_stk": "Assumptions!$C$89",
+  "lend": "Assumptions!$C$90",
   "ltm": "Historical!$C$19",
   "norm": "Historical!$C$20",
   "normm": "Historical!$D$20",
@@ -456,31 +781,33 @@
   "mm": "Sources_Uses!$C$15",
   "mm2": "Sources_Uses!$C$16",
   "mmx": "Sources_Uses!$C$17",
-  "eq0": "Sources_Uses!$C$21",
-  "ncc": "Sources_Uses!$C$22",
-  "dnc": "Sources_Uses!$C$23",
-  "adj": "Sources_Uses!$C$24",
-  "eq": "Sources_Uses!$C$25",
-  "evc": "Sources_Uses!$C$26",
-  "emc": "Sources_Uses!$C$27",
-  "emn": "Sources_Uses!$C$28",
-  "prem": "Sources_Uses!$C$29",
-  "pbr": "Sources_Uses!$C$30",
-  "xm": "Sources_Uses!$C$34",
-  "u_eq": "Sources_Uses!$C$39",
-  "u_ref": "Sources_Uses!$C$40",
-  "u_fee": "Sources_Uses!$C$41",
-  "u_tot": "Sources_Uses!$C$43",
-  "tl": "Sources_Uses!$C$46",
-  "rcf": "Sources_Uses!$C$47",
-  "spe": "Sources_Uses!$C$48",
-  "s_tot": "Sources_Uses!$C$49",
-  "u_ff": "Sources_Uses!$C$42",
-  "chk": "Sources_Uses!$C$50",
-  "lv1": "Sources_Uses!$C$51",
-  "lv2": "Sources_Uses!$C$52",
+  "evs": "Sources_Uses!$C$18",
+  "evsd": "Sources_Uses!$C$19",
+  "eq0": "Sources_Uses!$C$23",
+  "ncc": "Sources_Uses!$C$24",
+  "dnc": "Sources_Uses!$C$25",
+  "adj": "Sources_Uses!$C$26",
+  "eq": "Sources_Uses!$C$27",
+  "evc": "Sources_Uses!$C$28",
+  "emc": "Sources_Uses!$C$29",
+  "emn": "Sources_Uses!$C$30",
+  "prem": "Sources_Uses!$C$31",
+  "pbr": "Sources_Uses!$C$32",
+  "xm": "Sources_Uses!$C$36",
+  "u_eq": "Sources_Uses!$C$41",
+  "u_ref": "Sources_Uses!$C$42",
+  "u_fee": "Sources_Uses!$C$43",
+  "u_tot": "Sources_Uses!$C$45",
+  "tl": "Sources_Uses!$C$48",
+  "rcf": "Sources_Uses!$C$49",
+  "spe": "Sources_Uses!$C$50",
+  "s_tot": "Sources_Uses!$C$51",
+  "u_ff": "Sources_Uses!$C$44",
+  "chk": "Sources_Uses!$C$52",
+  "lv1": "Sources_Uses!$C$53",
+  "lv2": "Sources_Uses!$C$54",
   "minc": "Cash_Access!$C$18",
-  "evx": "Sources_Uses!$C$35"
+  "evx": "Sources_Uses!$C$37"
  },
  "ENG": {
   "sel": 5,
@@ -670,7 +997,34 @@
   "('v', 'xlow')": 189,
   "('vb', 'xlow')": 190,
   "('v', 'xhigh')": 191,
-  "('vb', 'xhigh')": 192
+  "('vb', 'xhigh')": 192,
+  "('fx', 0, 'b')": 193,
+  "('fx', 0, 'w')": 194,
+  "('fx', 0, 'n')": 195,
+  "('fx', 0, 'v')": 196,
+  "('fx', 1, 'b')": 197,
+  "('fx', 1, 'w')": 198,
+  "('fx', 1, 'n')": 199,
+  "('fx', 1, 'v')": 200,
+  "('fx', 2, 'b')": 201,
+  "('fx', 2, 'w')": 202,
+  "('fx', 2, 'n')": 203,
+  "('fx', 2, 'v')": 204,
+  "('fx', 3, 'b')": 205,
+  "('fx', 3, 'w')": 206,
+  "('fx', 3, 'n')": 207,
+  "('fx', 3, 'v')": 208,
+  "('mn', 0)": 209,
+  "('mn', 1)": 210,
+  "('mn', 2)": 211,
+  "('cx', 'o1')": 212,
+  "('cx', 'o2')": 213,
+  "('cx', 'c1')": 214,
+  "('cx', 'c2')": 215,
+  "('cx', 'ro1')": 216,
+  "('cx', 'ro2')": 217,
+  "('cx', 'rp1')": 218,
+  "('cx', 'rp2')": 219
  },
  "IC": {
   "no": "A",
@@ -926,20 +1280,20 @@
   ]
  },
  "NS": 11,
- "SN0": 113,
- "ACC0": 71,
+ "SN0": 116,
+ "ACC0": 73,
  "DR": {
-  "g_dom": 126,
-  "g_asia": 139,
-  "g_eu": 152,
-  "g_us": 165,
-  "g_oth": 178,
-  "m_adj": 191,
-  "mat": 204,
-  "wage": 217,
-  "ar": 230,
-  "cx_m": 243,
-  "cx_g": 256
+  "g_dom": 129,
+  "g_asia": 142,
+  "g_eu": 155,
+  "g_us": 168,
+  "g_oth": 181,
+  "m_adj": 194,
+  "mat": 207,
+  "wage": 220,
+  "ar": 233,
+  "cx_m": 246,
+  "cx_g": 259
  },
  "C0": [
   3,
@@ -966,6 +1320,7 @@
   "국내 현금 절반만 이전",
   "해외 배당 중단",
   "합병 지연, 이자 공제 없음",
-  "의견 미확보: 기존 현금 사용 불가"
+  "의견 미확보: 기존 현금 사용 불가",
+  "복합: 국내 절반 이전과 해외 배당 중단"
  ]
 }
