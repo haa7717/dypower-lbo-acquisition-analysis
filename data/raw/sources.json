@@ -65,12 +65,12 @@
   ],
   [
    "P1",
-   "StockAnalysis, 디지털투데이",
-   "12월 23일 주가",
+   "Investing.com, 디지털투데이",
+   "디와이파워 12월 23일 종가",
    "2026-12-23",
    "시세",
-   "https://www.digitaltoday.co.kr/disclosure/articleView.html?idxno=725067",
-   "종가 10,000원. 오후 5시 이후 시세는 9,990원으로 보도되어 KRX 원자료 대조 필요"
+   "https://kr.investing.com/equities/dy-power-corp-historical-data",
+   "일별 과거 데이터에서 종가 10,000원 확인. 같은 날 오후 5시 이후 시세를 인용한 보도는 9,990원. KRX 원자료와는 대조하지 못함"
   ],
   [
    "U1",
@@ -79,34 +79,43 @@
    "2026-09-14",
    "정부 공시",
    "https://www.federalregister.gov/documents/2026/09/14/2026-18706/certain-linear-hydraulic-cylinders-and-parts-thereof-from-canada-the-peoples-republic-of-china-india",
-   "대상국, 제소자 주장 덤핑마진, 일정, 품목 범위"
+   "대상국, 제소자 주장 덤핑마진, 품목 범위. 예비판정 기한은 개시일(9월 8일)부터 140일인 2027년 1월 26일. 12월 23일까지 연기 공고는 찾지 못함"
   ],
   [
    "U2",
    "미국 ITC / Federal Register",
-   "산업피해 예비 긍정 판정",
+   "산업피해 예비 긍정 결정 (2026-20988)",
    "2026-10-14",
    "정부 공시",
    "https://www.govinfo.gov/content/pkg/FR-2026-10-14/pdf/2026-20988.pdf",
-   "한국 포함 5개국"
+   "9월 30일 표결과 발표 (News Release 26-142), 10월 9일 결정 통지, 10월 14일 연방관보 게재. 한국 포함 5개국"
   ],
   [
    "U3",
    "미국 상무부 / Federal Register",
-   "상계관세 조사 개시 (2026-18707)와 예비판정 연기",
-   "2026-10-20",
+   "상계관세 조사 개시 (2026-18707)",
+   "2026-09-14",
    "정부 공시",
    "https://www.govinfo.gov/content/pkg/FR-2026-09-14/pdf/2026-18707.pdf",
    "중국, 인도, 멕시코 대상. 한국은 상계관세 대상이 아님"
   ],
   [
+   "U4",
+   "미국 상무부 / Federal Register",
+   "상계관세 예비판정 연기 (2026-21452)",
+   "2026-10-20",
+   "정부 공시",
+   "https://www.govinfo.gov/content/pkg/FR-2026-10-20/pdf/2026-21452.pdf",
+   "예비판정 기한을 2026년 11월 12일에서 2027년 1월 19일로 연기"
+  ],
+  [
    "L1",
-   "국회 정무위원회",
+   "국민참여입법센터 (법제처)",
    "자본시장법 개정안 (대안), 의안번호 2221615",
    "2026-12-23",
    "공식 자료",
-   "https://policy.na.go.kr:444/cmmit/main/main.do",
-   "9월 29일 제안, 본회의 부의. 12월 23일까지 표결 기록 없음"
+   "https://opinion.lawmaking.go.kr/gcom/nsmLmSts/out/2221615/detailRP",
+   "정무위 의결 9월 17일, 법사위 수정가결 9월 28일. 본회의 심의 기록 없음"
   ],
   [
    "L2",
@@ -116,6 +125,15 @@
    "언론",
    "https://view.asiae.co.kr/article/2026120720540558655",
    "25% 이상 취득 시 50%+1주까지 공개매수"
+  ],
+  [
+   "L3",
+   "머니투데이",
+   "의무공개매수 법안 본회의 처리 지연",
+   "2026-12-21",
+   "언론",
+   "https://mt.co.kr/opinion/2026/12/21/2026122017380280233",
+   "12월 21일 기준 본회의 처리 전임을 확인"
   ],
   [
    "I1",
