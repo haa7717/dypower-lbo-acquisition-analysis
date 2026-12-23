@@ -131,11 +131,12 @@ def closing(A, K, P, acc, rec_dya=None):
     return dom, fgn, dom + fgn - K["refi"] - K["lease"] - K["dbl"]
 
 
-def lbo(A, F, s=None, price=None, debt=None, rate=None, exit_mult=None, hold=None, shock=0.0, acc=None, rec_dya=None, emb_dya=None, v_dya=None, v_stake=None, lend=None, ops=None):
+def lbo(A, F, s=None, price=None, debt=None, rate=None, exit_mult=None, hold=None, shock=0.0, acc=None, rec_dya=None, emb_dya=None, v_dya=None, v_stake=None, lend=None, fxd=None, mrec=None, ops=None):
     D, d, o, C, a = A["deal"], A["debt"], A["ops"], A["cash"], A["affil"]
     df = lambda v, k: a[k] if v is None else v
     s, acc = s or D["scenario"], acc or C["case"]
     rec_dya, emb_dya, v_dya, v_stake, lend = df(rec_dya, "rec_dya"), df(emb_dya, "emb_dya"), df(v_dya, "v_dya"), df(v_stake, "v_stake"), df(lend, "lend")
+    fxd, mrec = C["fx_disc"] if fxd is None else fxd, C["min_rec"] if mrec is None else mrec
     P, K = ops or operate(A, F, s), base_items(A, F)
     _, aE, aD, aF, aX, shs = C["cases"][acc - 1]
     w, sd, tau, cy = C["wht"], C["dom_share"], o["tax"], o["cash_yield"]
@@ -193,7 +194,7 @@ def lbo(A, F, s=None, price=None, debt=None, rate=None, exit_mult=None, hold=Non
     adj = -a["emb_dy"] * a["rec_dy"] * K["dy"] - emb_dya * rec_dya * K["dya"]
     side = v_dya * (1 - rec_dya) * K["dya"] + v_stake * K["stake"]
     cost = max(0, exev + adj) * D["exit_cost"]
-    raw = exev + adj - cost + x["U"] + x["L"] + x["X"] * (1 - w) - x["tl"] - x["rcf"] - K["lease"] - K["dbl"] + side
+    raw = exev + adj - cost + x["U"] + x["L"] - (1 - mrec) * K["min_dom"] + x["X"] * (1 - w) * (1 - fxd) - x["tl"] - x["rcf"] - K["lease"] - K["dbl"] + side
     exit_eq = max(0, raw)
     cl = date.fromisoformat(A["dates"]["closing"])
     days = (date(cl.year + N, cl.month, cl.day) - cl).days

@@ -38,6 +38,9 @@ cond = lambda k, c="C": v("Max_Bid", f"{c}{M['MB']['c'][k]}")
 cap_debt = lambda k, c="C": v("Max_Bid", f"{c}{M['MB']['d'][str(k)]}")
 car = lambda k: v("Cash_Access", f"C{M['CAR'][k]}")
 tr = lambda k, c: v("Cash_Access", f"{c}{M['TR'][k]}")
+cx7 = lambda k, c="C": v("Cash_Access", f"{c}{M['CX7'][k]}")      # C 가격, D 텀론, E IRR, F MOIC, G DSCR, H 첫 위반, I 추가자본, J 상태
+fxs = lambda i, c: v("Sensitivity", f"{c}{M['SE']['fx'] + i}")     # 해외 현금 할인: B 할인율, D 회수금액, E MOIC, F G 기본, 약세 IRR, H 배당 중단 IRR, I 가격
+mns = lambda i, c: v("Sensitivity", f"{c}{M['SE']['mn'] + i}")
 CAP_IRR, CAP, CAP_NO = (v("Max_Bid", f"C{M['MB'][k]}") for k in ("cap_irr", "cap_eff", "cap_no"))
 VERDICT = v("Summary", M["SM"]["verdict"])
 op = lambda k, sc, i: v("Operating_Model", f"{L(M['C0'][sc - 1] + 1 + i)}{M['OP'][k]}")

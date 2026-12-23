@@ -25,6 +25,8 @@ CASES = {
     "의견 미확보, 스트레스": ({"acc": 6, "sel": 4}, [("cash", "case", 6), ("deal", "scenario", 4)]),
     "대여금 회수, 지분 별도 평가": ({"r_dya": 1, "e_dya": 0, "v_stk": .5}, [("affil", "rec_dya", 1), ("affil", "emb_dya", 0), ("affil", "v_stake", .5)]),
     "디와이 대여금 미회수, 관계사 지원 연 70억원": ({"r_dy": 0, "lend": 70}, [("affil", "rec_dy", 0), ("affil", "lend", 70)]),
+    "복합 제약, 약세": ({"acc": 7, "sel": 2}, [("cash", "case", 7), ("deal", "scenario", 2)]),
+    "해외 현금 50% 할인, 최소 운영현금 제외": ({"fxd": .5, "mrec": 0}, [("cash", "fx_disc", .5), ("cash", "min_rec", 0)]),
     "종결 순현금 조정 방식": ({"ptype": 2}, [("deal", "price_type", 2)]),
 }
 
@@ -58,7 +60,10 @@ def compare(name):
         num = lambda c: ce[f"{c}{r}"].value if isinstance(ce[f"{c}{r}"].value, (int, float)) else None
         g = lambda k: num(I[k])
         s = int(g("scen"))
-        res = m.lbo(A, F, s, price=g("price"), debt=g("debt"), rate=g("rate"), exit_mult=g("xm"), hold=int(g("hold")), shock=g("shock") or 0, acc=int(g("acc")), rec_dya=g("rdya"), emb_dya=g("edya"), v_dya=g("vdya"), v_stake=g("vstk"), lend=g("lend"), ops=ops[s])
+        ov = MAP["XOV"].get(f"Case_Engine!{r}", {})
+        rd = lambda e: float(e) if e in ("0", "1") else wb[e.split("!")[0]][e.split("!")[1].replace("$", "")].value
+        ov = {k: rd(e) for k, e in ov.items()}
+        res = m.lbo(A, F, s, price=g("price"), debt=g("debt"), rate=g("rate"), exit_mult=g("xm"), hold=int(g("hold")), shock=g("shock") or 0, acc=int(g("acc")), rec_dya=g("rdya"), emb_dya=g("edya"), v_dya=g("vdya"), v_stake=g("vstk"), lend=g("lend"), ops=ops[s], **ov)
         pairs = [(g("eq"), res["equity"]), (g("ncc"), res["ncc"]), (num(X["xEQ"]), res["exit_eq"]), (num(X["xC"]), res["cure"])]
         irr, md = num(X["irr"]), num(X["mind"])
         assert (irr is None) == (res["irr"] is None), (name, r, irr, res["irr"])
@@ -79,6 +84,14 @@ def compare(name):
     for i, r in MAP["MB"]["a"].items():
         for c, f in (("C", lambda: m.max_price(A, F, A["deal"]["target_irr"], 1, acc=int(i))), ("D", lambda: m.max_price(A, F, 0, 2, acc=int(i))), ("E", lambda: m.cov_price(A, F, 1, acc=int(i))), ("F", lambda: m.cov_price(A, F, 2, acc=int(i)))):
             pw = max(pw, abs(mb[f"{c}{r}"].value - f())); n += 1
+    # 회수 현금 할인과 복합 제약의 역산
+    for i in range(4):
+        q = MAP["SE"]["fx"] + i
+        pw = max(pw, abs(wb["Sensitivity"][f"I{q}"].value - m.max_price(A, F, A["deal"]["target_irr"], 1, acc=1, hold=5, fxd=wb["Sensitivity"][f"B{q}"].value))); n += 1
+    C7, cs = MAP["CX7"], wb["Cash_Access"]; dw = 0
+    for k, sc in (("d1", 1), ("d2", 2)):
+        dw = max(dw, abs(cs[f"C{C7[k]}"].value - m.solve(lambda d: m.ok_cov(m.lbo(A, F, sc, debt=d, acc=7, hold=5, ops=ops[sc])), 0, 1500))); n += 1
+    assert dw < .5, ("복합 제약 차입 여력", dw)
     return dict(case=name, compared=n, max_diff=worst, max_price_diff=pw, checks=wb["Checks"][f"E{MAP['CK'][2]}"].value)
 
 

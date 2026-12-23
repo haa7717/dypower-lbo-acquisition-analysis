@@ -113,13 +113,13 @@ def block(t, rows):
 D, B, C, O, CA, AF = A["deal"], A["debt"], A["cov"], A["ops"], A["cash"], A["affil"]
 d8 = lambda k: date.fromisoformat(A["dates"][k])
 block("선택", [("sel", "표시할 시나리오 번호 (1~11)", D["scenario"], "0", "번호", "선택", "Debt, Fin_Statements, Returns, Value_Creation 시트에 적용. 이름은 아래 시나리오 표"), ("acc", "현금 이전 조건 번호 (1~6)", CA["case"], "0", "번호", "선택", "국내, 해외 현금을 상환에 쓸 수 있는 정도. 아래 현금 이전 조건 표"), ("hold", "보유기간 (3, 5, 7)", D["hold"], "0", "년", "작성자 가정", "기본 5년"), ("target", "목표 IRR", D["target_irr"], P1, "", "작성자 가정", "이 프로젝트의 심의 기준. 업계 공통 기준이 아님")])
-block("기준일", [("d_val", "평가기준일, 정보수집 기준일", d8("valuation"), DT, "", "기준", "이날 이후 정보는 반영하지 않음"), ("d_px", "주가 기준일", d8("price"), DT, "", "기준", "12월 23일 유가증권시장 종가"), ("d_fin", "재무 기준일", d8("financial"), DT, "", "기준", "최신 공시인 3분기 분기보고서"), ("d_close", "가상 거래종결일", d8("closing"), DT, "", "작성자 가정", "반덤핑 예비판정(조사 개시 후 140일, 연장 가능)을 확인한 뒤 종결하는 일정")])
-block("인수조건", [("px0", "기준주가", D["price0"], N0, "원", "시장 자료", "P1. 12월 23일 종가"), ("offer", "주당 인수가격 (검토 가격)", D["offer"], N0, "원", "작성자 가정", "기준주가와 같은 가격에서 출발. 상한은 Max_Bid에서 따로 계산"), ("ptype", "대금 방식 (1 고정 지분대금, 2 종결 순현금 조정)", D["price_type"], "0", "", "작성자 가정", "1: 상장사 공개매수는 주당 가격이 고정되어 9월 이후 쌓인 현금이 인수자에게 귀속. 2: 순현금 증가분을 매도자에게 지급"), ("deal_fee", "거래비용 (자문, 실사, 공개매수)", D["deal_fee"], P1, "지분대금 대비", "작성자 가정", "견적 없음. 실사에서 확정")])
+block("기준일", [("d_val", "평가기준일, 정보수집 기준일", d8("valuation"), DT, "", "기준", "이날 이후 정보는 반영하지 않음"), ("d_px", "주가 기준일", d8("price"), DT, "", "기준", "12월 23일 종가 (P1)"), ("d_fin", "재무 기준일", d8("financial"), DT, "", "기준", "최신 공시인 3분기 분기보고서"), ("d_close", "가상 거래종결일", d8("closing"), DT, "", "작성자 가정", "반덤핑 예비판정(조사 개시 후 140일, 연장 가능)을 확인한 뒤 종결하는 일정")])
+block("인수조건", [("px0", "기준주가", D["price0"], N0, "원", "시장 자료", "P1. 12월 23일 종가 (Investing.com 일별 자료). KRX 원자료와는 대조하지 못함"), ("offer", "주당 인수가격 (검토 가격)", D["offer"], N0, "원", "작성자 가정", "기준주가와 같은 가격에서 출발. 상한은 Max_Bid에서 따로 계산"), ("ptype", "대금 방식 (1 고정 지분대금, 2 종결 순현금 조정)", D["price_type"], "0", "", "작성자 가정", "1: 상장사 공개매수는 주당 가격이 고정되어 9월 이후 쌓인 현금이 인수자에게 귀속. 2: 순현금 증가분을 매도자에게 지급"), ("deal_fee", "거래비용 (자문, 실사, 공개매수)", D["deal_fee"], P1, "지분대금 대비", "작성자 가정", "견적 없음. 실사에서 확정")])
 block("회수 가정 (인수가격과 연결하지 않음)", [("xm", "기본 회수 EV/EBITDA", D["exit_mult"], X2, "", "작성자 가정", "평가기준일 시장 배수 (LTM 1.03배, 정상화 1.11배)보다 낮은 1.0배. 회수 연도 EBITDA 마진이 정상화 수준보다 낮으므로 별도 할인은 하지 않음"), ("xlow", "하락 회수 배수", D["exit_low"], X2, "", "작성자 가정", "비교기업 하단인 대창단조 0.80배보다 낮은 수준"), ("xhigh", "상승 회수 배수", D["exit_high"], X2, "", "작성자 가정", "비교용. 투자판단에 쓰지 않음"), ("exit_cost", "회수 비용", D["exit_cost"], P1, "회수 EV 대비", "작성자 가정", "매각 자문 등. Sensitivity 10번에 민감도")])
 block("인수금융 (모두 가상 조건, 확약된 금융 아님)", [("lev", "선순위 텀론 한도, LTM EBITDA 배수", B["leverage"], X2, "", "작성자 가정", "약세 시나리오에서 국내 현금 이전이 절반으로 줄거나 해외 배당이 끊겨도 약정을 지키는 규모 이내 (Max_Bid 5번 표)"), ("ltv", "선순위 텀론 한도, 지분 인수대금 대비", B["ltv_cap"], P1, "", "작성자 가정", "참고 사례인 위아공작기계 인수의 인수금융 비중은 29% (R3)"), ("cd", "기준금리 CD 91일", B["cd"], P2, "", "시장 자료", "I1, 12월 16일"), ("spr", "텀론 가산금리", B["spread"], P2, "", "작성자 가정", "합산 6.42%. AA- 회사채 4.2%와 BBB- 10.1% 사이 (I1, I2)"), ("rlim", "한도대출 (RCF) 한도", B["rcf_limit"], N0, "억원", "작성자 가정", "최소현금 부족 시에만 인출"), ("rspr", "한도대출 가산금리", B["rcf_spread"], P2, "", "작성자 가정", ""), ("rund", "미사용 수수료", B["rcf_undrawn"], P2, "", "작성자 가정", ""), ("ffee", "금융 수수료", B["fin_fee"], P2, "약정액 대비", "작성자 가정", "5년 정액 상각"), ("mat", "텀론 만기", B["maturity"], "0", "년", "작성자 가정", "만기에 잔액 전액 상환"), ("sweep", "초과현금 조기상환 비율", B["sweep"], P1, "", "작성자 가정", "최소현금과 필수상환을 뺀 현금에 적용"), ("fixmat", "한도대출 만기", B["maturity"], "0", "년", "작성자 가정", "텀론과 같음. 만기 연도에는 새로 인출할 수 없고 잔액을 전부 상환. 리파이낸싱은 가정하지 않음")])
 block("가상 재무약정", [("c_lev", "총차입금 / EBITDA 상한", C["gross_lev"], X1, "", "작성자 가정", "연말 텀론과 한도대출 합계 기준"), ("c_net", "순차입금 / EBITDA 상한", C["net_lev"], X1, "", "작성자 가정", "차입금에서 국내 현금만 차감. 해외 현금은 빼지 않음"), ("c_dscr", "DSCR 하한", C["dscr"], X1, "", "작성자 가정", "SPC로 이전할 수 있는 현금흐름 ÷ (현금이자 + 필수 원금상환). 기존 보유현금은 분자에 넣지 않음"), ("c_icr", "이자보상배율 하한", C["icr"], X1, "", "작성자 가정", "EBITDA ÷ 현금이자")])
 block("운영 공통 가정", [("tax", "법인세율", O["tax"], P1, "", "공시 대용치", "2025년 적용세율 23.0% (D2 주석 33). 확정급여부채의 세금효과에도 같은 세율 적용"), ("cy", "보유현금 이자율", O["cash_yield"], P1, "", "작성자 가정", "LTM 이자수익 ÷ 평균 현금 약 2.6%보다 낮게 적용"), ("months", "국내 최소현금 (별도 월평균 비용의 개월 수)", O["dom_months"], "0.0", "개월", "작성자 가정", "별도 매출원가와 판관비 (1~9월) 기준"), ("elas", "인건비의 매출 탄력성", O["labor_elastic"], "0.0", "", "작성자 가정", "매출 1% 변화 시 인원 0.3% 조정"), ("oth", "기타비용률", O["lt_other_ratio"], P2, "매출 대비", "작성자 가정", "2025년 5.1%와 LTM 3.6%의 가운데. LTM이 낮아 되돌림을 반영"), ("war", "판매보증비율", O["warranty"], P2, "매출 대비", "작성자 가정", "2025년 0.39%, LTM 0.12%"), ("icx", "무형자산 투자", O["int_capex"], N0, "억원/년", "공시 대용치", "2025년 12억원, LTM 14억원"), ("life", "신규 투자 내용연수", O["new_life"], "0", "년", "작성자 가정", "정액법, 투자 첫해는 절반")])
-block("현금 이전 공통 가정", [("sd", "연결 영업현금흐름 중 국내 비중", CA["dom_share"], P1, "", "공시 기반 가정", "2023~2026.9 별도 (배당 제외) ÷ 연결 잉여현금흐름은 53~66%. Cash_Access 표"), ("wht", "해외 배당 원천세율", CA["wht"], P1, "", "작성자 가정", "한중 조세조약 제한세율 5%를 가정. 적용 요건은 세무 검토 필요")])
+block("현금 이전 공통 가정", [("sd", "연결 영업현금흐름 중 국내 비중", CA["dom_share"], P1, "", "공시 기반 가정", "2023~2026.9 별도 (배당 제외) ÷ 연결 잉여현금흐름은 53~66%. Cash_Access 표"), ("wht", "해외 배당 원천세율", CA["wht"], P1, "", "작성자 가정", "한중 조세조약 제한세율 5%를 가정. 적용 요건은 세무 검토 필요"), ("fxd", "회수 시 해외 현금 할인율", CA["fx_disc"], P1, "", "민감도용", "원천세를 뺀 잔액에 적용. 기본 0%는 매수자가 전액 인정한다는 가정이며 시장에서 확인된 할인율이 아님"), ("mrec", "회수 시 최소 운영현금 인정 비율", CA["min_rec"], P1, "", "민감도용", "EV를 현금 전액 차감으로 정의했으므로 기본 100%. Sensitivity 11번 표")])
 sec("Assumptions", r, "현금 이전 조건"); put("Assumptions", f"I{r}", "기존 현금과 미래 현금 중 SPC 상환에 쓸 수 있는 비율. 적법성을 판단한 것이 아니라 결과를 비교하기 위한 가정", c="666666", sz=9); r += 1
 head("Assumptions", r, ["조건", "번호", "국내 초과현금 이전", "국내 미래현금 이전", "해외 현금흐름 배당", "해외 기존현금 이전", "이자 공제 시작 연차"]); r += 1; ACC0 = r
 for i, row in enumerate(CA["cases"]):
@@ -322,12 +322,13 @@ def su(k, l, f, fmt=N1, w="", b=False, sh="Sources_Uses"):
     put(sh, f"B{r}", l, b=b); put(sh, f"C{r}", f, fmt, b=b); put(sh, f"D{r}", w, c="666666", sz=9); SU[k] = f"{sh}!$C${r}"; r += 1
 z = lambda k: SU[k]; q = lambda k: SU[k].split("!")[1]
 b26_ = lambda k: f"{R('bs', k, '2026.9')}/1E8"
-sec(s, r, "1. 평가기준일 시장 EV (비교기업과 같은 정의)"); r += 1; head(s, r, ["항목", "값", "설명"]); r += 1
+sec(s, r, "1. 평가기준일 시장 EV (거래분석용 조정 EV: 비교기업용 EV + 순확정급여부채)"); r += 1; head(s, r, ["항목", "값", "설명"]); r += 1
 su("sh", "발행주식총수 (백만주)", f"={RAW['shares']}/1E6", '#,##0.00', "자기주식 없음. 희석증권 없음 (기본주당이익 = 희석주당이익)"); su("mc", "시가총액", f"={a('px0')}*{RAW['shares']}/1E8")
 su("cash", "차감: 현금및현금성자산", f"=-{b26_('cash')}"); su("dep", "차감: 단기금융상품 (사용제한 제외)", f"=-({RAW['st_deposit']}-{RAW['restricted']})/1E8"); su("debt", "가산: 차입금", f"={b26_('debt')}"); su("lea", "가산: 리스부채", f"={b26_('lease_l')}", N1, "EBITDA에서 리스료를 빼지 않으므로 부채에 포함하고, CFADS에서는 리스료를 차감")
 su("dbl", "가산: 순확정급여부채 (세후)", f"={RAW['net_dbl']}/1E8*(1-{a('tax')})", N1, "주석 14의 순액 7.0억원에 법인세율을 적용. 재무상태표 표시 금액 274.7억원은 사외적립자산 차감 전 총액")
 su("evm", "시장 EV", f"=SUM({q('mc')}:{q('dbl')})", b=True); su("ncadj", "9월 말 순현금 (공시 기준)", f"={q('mc')}-{q('evm')}"); su("mm", "시장 EV ÷ LTM EBITDA", f"={q('evm')}/{a('ltm')}", X2, "관계사 대여금과 지분을 빼지 않은 값. 이 자산의 가치는 배수에 섞여 있음", True); su("mm2", "시장 EV ÷ 정상화 EBITDA", f"={q('evm')}/{a('norm')}", X2)
 su("mmx", "참고: 관계사 자산을 장부금액으로 빼면", f"=({q('evm')}-({RAW['loan_dy']}+{RAW['loan_dya']})/1E8-{b26_('assoc')})/{a('ltm')}", X2, "대여금 256억원과 지분 220억원을 장부대로 인정하면 영업 가치가 거의 남지 않음. 시장이 장부금액대로 보지 않는다는 뜻")
+su("evs", "참고: 비교기업용 EV (퇴직급여 제외)", f"={q('evm')}-{q('dbl')}", N1, "Screening 시트의 EV. 비교기업의 순확정급여부채를 같은 기준으로 모으지 않아 여섯 회사 모두 제외"); su("evsd", "거래분석용 EV와의 차이", f"={q('evm')}-{q('evs')}", N1, "세후 순확정급여부채. LTM 배수로 약 0.01배")
 r += 1; sec(s, r, "2. 가상 종결 시점 인수 EV (선택 시나리오)"); r += 1; head(s, r, ["항목", "값", "설명"]); r += 1; CLR = r
 # 종결 현금은 Cash_Access에서 계산하므로 참조 주소를 미리 정한다
 CAR = {k: 6 + i for i, k in enumerate(["dom0", "for0", "flow", "domf", "forf", "up9", "wht9", "ldy", "ldya", "div", "domc", "forc", "mind", "exd", "useU", "lockL", "forX", "ncc"])}
@@ -348,7 +349,7 @@ for i in (s0, s0 + 1, s0 + 2, st_): put(s, f"D{i}", f"=C{i}/$C${st_}", P1, al="r
 su("chk", "Sources - Uses", f"={q('s_tot')}-{q('u_tot')}", N2); su("lv1", "텀론 ÷ LTM EBITDA", f"={q('tl')}/{a('ltm')}", X2); su("lv2", "텀론 ÷ 종결 LTM EBITDA", f"={q('tl')}/Historical!$C${E3}", X2)
 put(s, f"B{r}", "대상회사 현금은 SPC가 종결일에 쓸 수 없으므로 Sources에 넣지 않음. 순현금은 EV 계산과 종결 후 상환 재원에만 사용", c="666666", sz=9); r += 2
 sec(s, r, "5. 인수구조 비교 (같은 주당 가격)"); r += 1; head(s, r, ["구조", "지분율", "매수 주식 (백만주)", "인수대금", "특징과 판단"]); r += 1; ST0 = r
-for l, p, w in [("A. 지분 100% 공개매수 후 상장폐지", "=1", "대상회사 배당이 모두 SPC로 이전. 소수주주가 남으면 상장폐지와 합병이 지연. 분석 기본안"), ("B. 50% + 1주 (의무공개매수 법안 기준)", f"=({RAW['shares']}/2+1)/{RAW['shares']}", "법안은 본회의 부의 상태 (L1). 배당의 절반이 외부 주주에게 나감"), ("C. 디와이 보유 지분만", f"={RAW['dy_shares']}/{RAW['shares']}", "상장 유지로 현금 이전이 제한됨. 법안 시행 시 추가 매수 의무 가능성")]:
+for l, p, w in [("A. 지분 100% 공개매수 후 상장폐지", "=1", "대상회사 배당이 모두 SPC로 이전. 소수주주가 남으면 상장폐지와 합병이 지연. 분석 기본안"), ("B. 50% + 1주 (의무공개매수 법안 기준)", f"=({RAW['shares']}/2+1)/{RAW['shares']}", "법안은 법사위를 통과했고 본회의 의결 전 (L1). 배당의 절반이 외부 주주에게 나감"), ("C. 디와이 보유 지분만", f"={RAW['dy_shares']}/{RAW['shares']}", "상장 유지로 현금 이전이 제한됨. 법안 시행 시 추가 매수 의무 가능성")]:
     put(s, f"B{r}", l); put(s, f"C{r}", p, P1); put(s, f"D{r}", f"=C{r}*{RAW['shares']}/1E6", N2); put(s, f"E{r}", f"=C{r}*{q('eq')}", N1); put(s, f"F{r}", w, c="666666", sz=9); r += 1
 MAP["ST0"] = ST0; widths(s, {"B": 46, "C": 14, "D": 18, "E": 14, "F": 60})
 
@@ -392,7 +393,7 @@ CA5 = r; WS[s].freeze_panes = "C4"
 
 # ───────── Debt (선택 시나리오)
 s = "Debt"; title(s, "차입금 상환과 재무약정", "억원. 선택한 시나리오와 현금 이전 조건. 이자는 기초 잔액으로 계산해 순환참조가 없으며 상환은 연말에 일어난다고 봄")
-put(s, "B3", f"=\"시나리오: \"&INDEX(Assumptions!$C${SN0}:$C${SN0 + NS - 1},{a('sel')})&\"  /  현금 이전 조건: \"&INDEX(Assumptions!$B${ACC0}:$B${ACC0 + 5},{acn})", b=True)
+put(s, "B3", f"=\"시나리오: \"&INDEX(Assumptions!$C${SN0}:$C${SN0 + NS - 1},{a('sel')})&\"  /  현금 이전 조건: \"&INDEX(Assumptions!$B${ACC0}:$B${ACC0 + len(CA['cases']) - 1},{acn})", b=True)
 head(s, 4, ["", "종결 27.6E"] + PER[1:]); yc = lambda t: L(3 + t)
 ROWS = [("S", "1. 연결 영업현금흐름"), ("ebitda", "EBITDA"), ("tax0", "법인세 (SPC 이자 공제 전)"), ("cx", "투자"), ("dn", "순운전자본 증가"), ("lea", "리스료"), ("op", "영업현금흐름 (CFADS)"), ("sv", "이자 공제에 따른 세금 절감"), ("S", "2. 국내와 해외로 나눈 현금흐름"), ("dom", "국내 현금흐름"), ("fgn", "해외 현금흐름"), ("up", "해외법인 배당"), ("wht", "배당 원천세"), ("gap", "해외법인 부족액 지원"), ("keep", "국내에 유보되는 금액"), ("flow", "SPC 상환에 쓸 수 있는 현금흐름"),
         ("S", "3. SPC 상환 재원"), ("U0", "기초 이전 가능 현금"), ("itl", "텀론 이자"), ("ircf", "한도대출 이자와 미사용 수수료"), ("mand", "필수 원금상환 (만기 포함)"), ("av", "조기상환 가능 현금 (음수는 부족액)"), ("draw", "한도대출 인출"), ("rr", "한도대출 상환"), ("cure", "추가 자기자본 필요액"), ("sw", "텀론 조기상환"), ("U", "기말 이전 가능 현금"), ("Lk", "기말 국내 유보현금"), ("X", "기말 해외 현금"), ("cash", "기말 현금 합계"),
@@ -489,8 +490,8 @@ def eng_head(s, t, sub):
         for k in FD: put(s, f"{ec(k, t_)}4", f"{t_}년 {KN[k]}", b=True, fill=LGT, sz=8)
     for k in XF: put(s, f"{xc(k)}4", KN[k], b=True, fill=LGT, sz=8)
     WS[s].freeze_panes = "D5"; widths(s, {"A": 6, "B": 46, "C": 9})
-ENG_R = {}
-def eng(s, r, label, scen, price, debt="", rate=None, xm=None, hold=None, shock="0", acc=None, rdya=None, edya=None, vdya=None, vstk=None, lend=None, no=None):
+ENG_R = {}; XOV = {}
+def eng(s, r, label, scen, price, debt="", rate=None, xm=None, hold=None, shock="0", acc=None, rdya=None, edya=None, vdya=None, vstk=None, lend=None, no=None, fxd=None, mrec=None):
     w = lambda c, v, f=N1: put(s, f"{c}{r}", v if not isinstance(v, str) or v == "" or v.startswith("=") else "=" + v, f, sz=8)
     I = lambda k: f"${ic(k)}{r}"
     w("A", r - 4, "0"); put(s, f"B{r}", label, sz=8); w(ic("scen"), scen, "0"); w(ic("price"), price, N0); w(ic("debt"), debt); w(ic("rate"), rate or f"{a('cd')}+{a('spr')}", P2); w(ic("xm"), xm or a("xm"), X2); w(ic("hold"), hold or a("hold"), "0"); w(ic("shock"), shock, P1); w(ic("acc"), acc or acn, "0")
@@ -500,6 +501,7 @@ def eng(s, r, label, scen, price, debt="", rate=None, xm=None, hold=None, shock=
     f9 = f"MAX(0,(1-{a('sd')})*{I('flow9')})"
     w(ic("dom"), f"{ca('dom0')}+{a('sd')}*{I('flow9')}+{I('aF')}*{f9}*(1-{a('wht')})+{ca('ldy')}+{I('rdya')}*{RAW['loan_dya']}/1E8+{ca('div')}"); w(ic("fgn"), f"{ca('for0')}+(1-{a('sd')})*{I('flow9')}-{I('aF')}*{f9}"); w(ic("ncc"), f"{I('dom')}+{I('fgn')}-{z('debt')}-{z('lea')}-{z('dbl')}")
     w(ic("pay"), f"{I('price')}*{RAW['shares']}/1E8+IF({a('ptype')}=2,{I('ncc')}-{z('ncadj')},0)"); w(ic("tl"), f"IF(ISNUMBER({I('debt')}),{I('debt')},MIN({a('lev')}*{a('ltm')},{a('ltv')}*{I('pay')}))"); w(ic("lim"), f"IF({I('tl')}>0,{a('rlim')},0)", N0); w(ic("ff"), f"{a('ffee')}*({I('tl')}+{I('lim')})"); w(ic("eq"), f"{I('pay')}*(1+{a('deal_fee')})+{z('u_ref')}+{I('ff')}-{I('tl')}")
+    if fxd or mrec: XOV[f"{s}!{r}"] = dict(fxd=fxd or a("fxd"), mrec=mrec or a("mrec"))
     ex = f"({I('dom')}-{ca('mind')})"; w(ic("U"), f"{I('aE')}*MAX(0,{ex})+MIN(0,{ex})+{I('aX')}*{I('fgn')}*(1-{a('wht')})"); w(ic("Lk"), f"{ca('mind')}+(1-{I('aE')})*MAX(0,{ex})"); w(ic("X"), f"{I('fgn')}*(1-{I('aX')})")
     for t in range(1, 8):
         e = lambda k: f"{ec(k, t)}{r}"; pv = lambda k: f"{ec(k, t - 1)}{r}" if t > 1 else ("0" if k == "rc" else I(k)); o = lambda sh, row: opv(sh, row, I("scen"), t)
@@ -515,7 +517,7 @@ def eng(s, r, label, scen, price, debt="", rate=None, xm=None, hold=None, shock=
         gd = f"({e('tl')}+{e('rc')})"; w(ec("br", t), f"IF(OR(IF(ISNUMBER({e('dscr')}),OR({e('dscr')}<{a('c_dscr')},{e('icr')}<{a('c_icr')}),FALSE),AND({gd}>0.000001,{gd}>{a('c_lev')}*{e('E')}),{gd}-{e('U')}-{e('Lk')}>{a('c_net')}*MAX(0,{e('E')})),1,0)", "0")
     H_ = I("hold"); ch = lambda k: f"CHOOSE({H_}," + ",".join(f"{ec(k, t)}{r}" for t in range(1, 8)) + ")"; x = lambda k: f"{xc(k)}{r}"
     w(xc("evx"), f"{ch('E')}*{I('xm')}"); w(xc("adj"), f"-{a('e_dy')}*{ca('ldy')}-{I('edya')}*{I('rdya')}*{RAW['loan_dya']}/1E8"); w(xc("cost"), f"MAX(0,{x('evx')}+{x('adj')})*{a('exit_cost')}")
-    w(xc("xEQ"), f"MAX(0,{x('evx')}+{x('adj')}-{x('cost')}+{ch('U')}+{ch('Lk')}+{ch('X')}*(1-{a('wht')})-{ch('tl')}-{ch('rc')}-{z('lea')}-{z('dbl')}+{I('vdya')}*(1-{I('rdya')})*{RAW['loan_dya']}/1E8+{I('vstk')}*{b26_('assoc')})")
+    w(xc("xEQ"), f"MAX(0,{x('evx')}+{x('adj')}-{x('cost')}+{ch('U')}+{ch('Lk')}-(1-{mrec or a('mrec')})*{ca('mind')}+{ch('X')}*(1-{a('wht')})*(1-{fxd or a('fxd')})-{ch('tl')}-{ch('rc')}-{z('lea')}-{z('dbl')}+{I('vdya')}*(1-{I('rdya')})*{RAW['loan_dya']}/1E8+{I('vstk')}*{b26_('assoc')})")
     w(xc("xC"), "+".join(f"({t}<={H_})*{ec('cure', t)}{r}" for t in range(1, 8))); w(xc("days"), f"EDATE({a('d_close')},12*{H_})-{a('d_close')}", "0"); w(xc("moic"), f"{x('xEQ')}/({I('eq')}+{x('xC')})", X2); w(xc("irr"), f"IF({x('xC')}>0.000001,\"추가자본 필요\",({x('xEQ')}/{I('eq')})^(365/{x('days')})-1)", P1)
     ds = "MIN(" + ",".join(f"IF(AND({t}<={H_},ISNUMBER({ec('dscr', t)}{r})),{ec('dscr', t)}{r},1E9)" for t in range(1, 8)) + ")"; w(xc("mind"), f"IF({ds}<1E9,{ds},\"-\")", X2); w(xc("minU"), "MIN(" + ",".join(f"IF({t}<={H_},{ec('U', t)}{r},1E9)" for t in range(1, 8)) + ")")
     nest = lambda k, cd: "".join(f"IF(AND({t}<={H_},{ec(k, t)}{r}{cd}),{t}," for t in range(1, 8)) + "\"없음\"" + ")" * 7
@@ -620,7 +622,7 @@ for i in range(1, 7):
     for sc in (1, 2, 4): add(("ac", i, sc), f"현금 이전 조건 {i}, {A['scenarios'][sc - 1]}", scen=str(sc), price=of, acc=ac_)
     put(s, f"I{r}", CE("irr", ENG_R[("ac", i, 1)]), P1, al="right"); put(s, f"J{r}", CE("mind", ENG_R[("ac", i, 1)]), X2); put(s, f"K{r}", CE("mind", ENG_R[("ac", i, 2)]), X2); put(s, f"L{r}", CE("bin", ENG_R[("ac", i, 2)]), al="right"); MB["a"][i] = r; r += 1
 r += 1; sec(s, r, "3. 가격 결정"); r += 1; MB["rule"] = r; a1, a5 = MB["a"][1], MB["a"][5]
-for k, l, f, w in [("cap_irr", "목표 수익률 상한", f"=FLOOR(C{a1},100)", "기본 시나리오, 기본 현금 이전 조건에서 목표 IRR을 만족하는 가격"), ("cap", "약정과 유동성까지 지키는 상한 (기본 이전 조건)", f"=G{a1}", "네 조건의 최솟값. 법률, 세무 의견과 해외 배당이 기본 가정대로 확인된 경우에만 유효"), ("cap_eff", "현금 이전 제약을 감안한 실질 상한", f"=MIN(G{a1}:G{a5})", "국내 이전 절반, 해외 배당 중단, 합병 지연 가운데 하나가 일어나도 네 조건을 지키는 가격. 차입 규모도 같은 기준으로 정함"), ("cap_no", "법률, 세무 의견을 얻지 못한 경우", f"=G{MB['a'][6]}", "기존 현금을 상환에 쓸 수 없는 경우. 이 차입 구조로는 성립하지 않음")]:
+for k, l, f, w in [("cap_irr", "목표 수익률 상한", f"=FLOOR(C{a1},100)", "기본 시나리오, 기본 현금 이전 조건에서 목표 IRR을 만족하는 가격"), ("cap", "약정과 유동성까지 지키는 상한 (기본 이전 조건)", f"=G{a1}", "네 조건의 최솟값. 법률, 세무 의견과 해외 배당이 기본 가정대로 확인된 경우에만 유효"), ("cap_eff", "개별 현금 이전 제약 기준 실질 상한", f"=MIN(G{a1}:G{a5})", "국내 이전 절반, 해외 배당 중단, 합병 지연 가운데 하나만 일어날 때 네 조건을 지키는 가격. 둘 이상이 겹치는 경우는 포함하지 않음 (Cash_Access 6번 표)"), ("cap_no", "법률, 세무 의견을 얻지 못한 경우", f"=G{MB['a'][6]}", "기존 현금을 상환에 쓸 수 없는 경우. 이 차입 구조로는 성립하지 않음")]:
     put(s, f"B{r}", l, b=k != "cap_no"); put(s, f"C{r}", f, N0, b=True, c=BUR if k == "cap_eff" else None); put(s, f"D{r}", w, c="666666", sz=9); AS[k] = f"Max_Bid!$C${r}"; MB[k] = r; r += 1
 put(s, f"B{r}", "기준주가"); put(s, f"C{r}", f"={a('px0')}", N0); r += 1; put(s, f"B{r}", "목표 수익률 상한의 프리미엄"); put(s, f"C{r}", f"={AS['cap_irr']}/{a('px0')}-1", P1); r += 1; put(s, f"B{r}", "실질 상한의 프리미엄"); put(s, f"C{r}", f"={AS['cap_eff']}/{a('px0')}-1", P1); r += 2
 sec(s, r, "4. 조건이 확인될 때의 목표 수익률 상한 (선택한 이전 조건)"); r += 1; head(s, r, ["조건", "최대 주당 가격", "프리미엄", "지분대금", "종결 EV", "텀론", "텀론 ÷ LTM EBITDA", "자기자본", "재입력 IRR", "최소 DSCR", "약정과 유동성", "약세 IRR", "약세 상태", "설명"]); r += 1; MB["c"] = {}
@@ -647,6 +649,22 @@ put(s, f"B{r}", "종결 순현금 조정"); put(s, f"C{r}", f"={z('eq0')}+{z('dn
 sec(s, r, "9. 회수 비용 (현재 선택)"); r += 1; head(s, r, ["회수 비용 ÷ 회수 EV", "회수 비용", "Sponsor 회수금액", "IRR"]); r += 1; SE["xc"] = r
 for v in (0.01, 0.02, 0.03, 0.05):
     inp(s, f"B{r}", v, P1); WS[s][f"B{r}"].alignment = Alignment(horizontal="left"); put(s, f"C{r}", f"=MAX(0,Case_Engine!{xc('evx')}{e}+Case_Engine!{xc('adj')}{e})*B{r}", N1); put(s, f"D{r}", f"=MAX(0,Case_Engine!{xc('xEQ')}{e}+Case_Engine!{xc('cost')}{e}-C{r})", N1); put(s, f"E{r}", f"=IF(Case_Engine!{xc('xC')}{e}>0.000001,\"추가자본 필요\",(D{r}/Case_Engine!{ic('eq')}{e})^(365/Case_Engine!{xc('days')}{e})-1)", P1, al="right"); r += 1
+r += 1; sec(s, r, "10. 회수 시 해외 현금의 가치 인정 (현재 가격, 5년 보유)"); r += 1; head(s, r, ["할인율", "인정되는 해외 현금", "기본 회수금액", "기본 MOIC", "기본 IRR", "약세 IRR", "해외 배당 중단 시 기본 IRR", "목표 수익률 가격 (원)", "재입력 IRR"]); r += 1; SE["fx"] = r
+for i, v in enumerate((0, 0.25, 0.5, 1.0)):
+    inp(s, f"B{r}", v, '0%'); WS[s][f"B{r}"].alignment = Alignment(horizontal="left"); fx = f"Sensitivity!$B${r}"
+    for k_, sc, ac_ in (("b", "1", "1"), ("w", "2", "1"), ("n", "1", "4")): add(("fx", i, k_), f"해외 현금 할인 {v:.0%}, {k_}", scen=sc, price=of, hold="5", acc=ac_, fxd=fx)
+    solve(("fx", i), f"해외 현금 할인 {v:.0%} 상한", "price", "1", 0, PMAX, irr_ok, a("target"), hold="5", acc="1", fxd=fx); add(("fx", i, "v"), f"재입력 검증: 해외 현금 할인 {v:.0%}", scen="1", price=f"Sensitivity!$I${r}", hold="5", acc="1", fxd=fx)
+    eb, ew, en, ev_ = (ENG_R[("fx", i, k_)] for k_ in "bwnv")
+    put(s, f"C{r}", f"=Case_Engine!{ec('X', 5)}{eb}*(1-{a('wht')})*(1-B{r})", N1)
+    for c, k_, e_, f_m in (("D", "xEQ", eb, N1), ("E", "moic", eb, X2), ("F", "irr", eb, P1), ("G", "irr", ew, P1), ("H", "irr", en, P1), ("J", "irr", ev_, P2)): put(s, f"{c}{r}", CE(k_, e_), f_m, al="right")
+    put(s, f"I{r}", "=" + SOL[("fx", i)], N0, b=True); r += 1
+put(s, f"B{r}", "할인율은 매수자가 실제로 요구하는 값이 아니라 가정의 영향을 보기 위한 구간. 해외 배당 제한은 보유 중 상환 재원만 줄이고 남은 현금을 해외에 쌓으며, 할인은 회수 시 잔액에만 적용해 중복 차감하지 않음", c="666666", sz=9); r += 2
+sec(s, r, "11. 최소 운영현금의 처리 (현재 가격, 5년 보유, 기본 시나리오)"); r += 1; head(s, r, ["처리 방식", "회수 배수", "회수금액", "MOIC", "IRR", "설명"]); r += 1; SE["mn"] = r
+for i, (l, xm_, mr_, w) in enumerate([("현금 전액 가산 (기본)", a("xm"), "1", "시장 EV와 비교기업 EV가 운영현금을 포함한 현금 전액을 뺀 값이므로, 같은 정의의 배수를 쓰면 회수 때도 전액을 더하는 것이 일관됨"), ("회수 때만 최소 운영현금 제외", a("xm"), "0", "배수 정의와 맞지 않는 보수적 계산. 매수자가 운영현금을 값으로 쳐주지 않는 경우의 하단"), ("운영현금을 영업자산으로 보고 배수도 조정", f"{a('xm')}*({z('evm')}+{ca('mind')})/{z('evm')}", "0", "시장 EV에도 최소 운영현금을 더해 배수를 다시 계산. 기본과의 차이가 작음")]):
+    add(("mn", i), f"최소 운영현금 처리 {i + 1}", scen="1", price=of, hold="5", acc="1", xm=xm_, mrec=mr_); e_ = er - 1
+    put(s, f"B{r}", l); put(s, f"C{r}", CI("xm", e_), X2)
+    for c, k_, f_m in (("D", "xEQ", N1), ("E", "moic", X2), ("F", "irr", P1)): put(s, f"{c}{r}", CE(k_, e_), f_m, al="right")
+    put(s, f"G{r}", w, c="666666", sz=9); r += 1
 widths(s, {"B": 52, **{L(i): 18 for i in range(3, 14)}}); WS[s].freeze_panes = "C4"; MAP["SE"] = SE
 # Cash_Access 5번 표
 s = "Cash_Access"; r = CA5; sec(s, r, "5. 현금 이전 조건별 결과 (현재 가격)"); r += 1; head(s, r, ["조건", "기본 IRR", "기본 최소 DSCR", "기본 상태", "약세 IRR", "약세 최소 DSCR", "약세 상태", "스트레스 상태", "목표 IRR 상한 (원)", "네 조건 상한 (원)"]); r += 1; MAP["CA5"] = r
@@ -655,6 +673,24 @@ for i in range(1, 7):
     for c, k, e, f in (("C", "irr", e1, P1), ("D", "mind", e1, X2), ("E", "bin", e1, None), ("F", "irr", e2, P1), ("G", "mind", e2, X2), ("H", "bin", e2, None), ("I", "bin", e4, None)): put(s, f"{c}{r}", CE(k, e), f, al="right")
     put(s, f"J{r}", f"=Max_Bid!C{MB['a'][i]}", NOL, al="right"); put(s, f"K{r}", f"=Max_Bid!G{MB['a'][i]}", N0, b=True); r += 1
 put(s, f"B{r}", "약정을 위반하거나 추가 자기자본이 필요한 경우는 유예, 리파이낸싱, 증자가 있어야 하므로 정상 투자안과 구분", c="666666", sz=9)
+r += 2; sec(s, r, "6. 복합 제약 스트레스: 국내 이전 50%와 해외 배당 중단이 동시에 발생 (투자판단에 반영하지 않는 별도 분석)"); r += 1; head(s, r, ["주당 가격과 시나리오", "주당 가격", "텀론", "IRR", "MOIC (추가자본 포함)", "최소 DSCR", "첫 약정위반", "추가 자기자본", "상태"]); r += 1; MAP["CX7"] = {}
+def crow(key, l, px, sc, **kw):
+    global r
+    add(("cx", key), "복합 제약, " + l, scen=sc, price=px, hold="5", acc="7", **kw); e_ = er - 1; put(s, f"B{r}", l); put(s, f"C{r}", CI("price", e_), N0); put(s, f"D{r}", CI("tl", e_), N0)
+    for c, k_, f_m in (("E", "irr", P1), ("F", "moic", X2), ("G", "mind", X2), ("H", "fb", yr_), ("I", "xC", N1), ("J", "bin", None)): put(s, f"{c}{r}", CE(k_, e_), f_m, al="right")
+    MAP["CX7"][key] = r; r += 1
+for k_, l_, px in (("o", "검토 가격", of), ("c", "실질 상한", AS["cap_eff"])):
+    for sc in ("1", "2"): crow(k_ + sc, f"{l_}, {A['scenarios'][int(sc) - 1]}", px, sc)
+r += 1; head(s, r, ["참고: 복합 제약을 견디는 차입과 가격", "값", "설명"]); r += 1
+for k_, l_, sc in (("d1", "약정과 유동성을 지키는 최대 텀론, 기본", "1"), ("d2", "약정과 유동성을 지키는 최대 텀론, 약세", "2")):
+    solve(("cx", k_), "복합 " + l_, "debt", sc, 0, 1500, cov_ok, acc="7", hold="5"); put(s, f"B{r}", l_); put(s, f"C{r}", "=" + SOL[("cx", k_)], N0); MAP["CX7"][k_] = r; r += 1
+put(s, f"B{r}", "참고 텀론 (10억원 단위 내림)"); put(s, f"C{r}", f"=FLOOR(C{r - 1},10)", N0, b=True); put(s, f"D{r}", "약세에서도 복합 제약을 견디는 규모", c="666666", sz=9); dref = f"Cash_Access!$C${r}"; MAP["CX7"]["d"] = r; r += 1
+put(s, f"B{r}", "참고 텀론 ÷ LTM EBITDA"); put(s, f"C{r}", f"=C{r - 1}/{a('ltm')}", X2); MAP["CX7"]["dx"] = r; r += 1
+solve(("cx", "p"), "복합, 참고 텀론의 목표 IRR 가격", "price", "1", 0, PMAX, irr_ok, a("target"), acc="7", hold="5", debt=dref); put(s, f"B{r}", "참고 텀론에서 목표 IRR을 지키는 가격 (100원 단위 내림)"); put(s, f"C{r}", "=FLOOR(" + SOL[("cx", "p")] + ",100)", N0, b=True); pref = f"Cash_Access!$C${r}"; MAP["CX7"]["p"] = r; r += 2
+head(s, r, ["참고 텀론을 적용한 재입력 결과", "주당 가격", "텀론", "IRR", "MOIC (추가자본 포함)", "최소 DSCR", "첫 약정위반", "추가 자기자본", "상태"]); r += 1
+for k_, l_, px in (("ro", "검토 가격", of), ("rp", "참고 가격", pref)):
+    for sc in ("1", "2"): crow(k_ + sc, f"{l_}, {A['scenarios'][int(sc) - 1]}", px, sc, debt=dref)
+put(s, f"B{r}", "한 가지 제약만 있을 때는 다른 쪽 현금으로 메울 수 있지만, 둘이 겹치면 국내 현금의 절반과 국내 현금흐름의 절반만으로 상환해야 해 만기 잔액이 남음", c="666666", sz=9)
 widths(s, {"B": 50, **{L(i): 17 for i in range(3, 12)}}); MAP.update(CAR=CAR, TR=TR, DP=DP, AFR=AFR)
 
 # ───────── Returns
@@ -665,10 +701,10 @@ def rrow(k, l, fn, fmt=N1, b=False):
     for h, c in hc.items(): put("Returns", f"{c}{r}", "=" + fn(h, c), fmt, b=b, al="right")
     r += 1
 rrow("d", "회수일", lambda h, c: f"EDATE({a('d_close')},{12 * h})", DT); rrow("e", "회수 연도 EBITDA", lambda h, c: dd("ebitda", h)); rrow("m", "회수 EV/EBITDA", lambda h, c: a("xm"), X2); rrow("ev", "회수 기업가치", lambda h, c: f"{c}{RT['e']}*{c}{RT['m']}", b=True)
-rrow("aj", "차감: 종결 전에 회수한 대여금 (배수에 반영된 몫)", lambda h, c: f"-{a('e_dy')}*{ca('ldy')}-{a('e_dya')}*{ca('ldya')}"); rrow("co", "차감: 회수 비용", lambda h, c: f"-MAX(0,{c}{RT['ev']}+{c}{RT['aj']})*{a('exit_cost')}"); rrow("ca", "가산: 국내 현금", lambda h, c: f"{dd('U', h)}+{dd('Lk', h)}"); rrow("cx", "가산: 해외 현금 (원천세 차감)", lambda h, c: f"{dd('X', h)}*(1-{a('wht')})"); rrow("tl", "차감: 텀론과 한도대출", lambda h, c: f"-{dd('tl1', h)}-{dd('rc1', h)}"); rrow("ot", "차감: 리스부채, 순확정급여부채", lambda h, c: f"-{z('lea')}-{z('dbl')}")
+rrow("aj", "차감: 종결 전에 회수한 대여금 (배수에 반영된 몫)", lambda h, c: f"-{a('e_dy')}*{ca('ldy')}-{a('e_dya')}*{ca('ldya')}"); rrow("co", "차감: 회수 비용", lambda h, c: f"-MAX(0,{c}{RT['ev']}+{c}{RT['aj']})*{a('exit_cost')}"); rrow("ca", "가산: 국내 현금", lambda h, c: f"{dd('U', h)}+{dd('Lk', h)}-(1-{a('mrec')})*{ca('mind')}"); rrow("cx", "가산: 해외 현금 (원천세와 할인 차감)", lambda h, c: f"{dd('X', h)}*(1-{a('wht')})*(1-{a('fxd')})"); rrow("tl", "차감: 텀론과 한도대출", lambda h, c: f"-{dd('tl1', h)}-{dd('rc1', h)}"); rrow("ot", "차감: 리스부채, 순확정급여부채", lambda h, c: f"-{z('lea')}-{z('dbl')}")
 rrow("sd", "가산: 관계사 자산 별도 평가", lambda h, c: f"{a('v_dya')}*(1-{a('r_dya')})*{RAW['loan_dya']}/1E8+{a('v_stk')}*{b26_('assoc')}"); rrow("x", "Sponsor 회수금액 (0 미만이면 0)", lambda h, c: f"MAX(0,SUM({c}{RT['ev']}:{c}{RT['sd']}))", b=True)
 rrow("eq", "최초 자기자본", lambda h, c: z("spe")); rrow("cu", "추가 자기자본", lambda h, c: f"SUM(Debt!D{pos['cure']}:{yc(h)}{pos['cure']})"); rrow("mo", "MOIC (추가 자기자본 포함)", lambda h, c: f"{c}{RT['x']}/({c}{RT['eq']}+{c}{RT['cu']})", X2, True)
-put(s, f"G{RT['ev']}", "회수 가치는 회수 비용, 차입금, 리스와 퇴직급여를 먼저 차감하고 남은 금액이 Sponsor에게 귀속. 위 순서대로 계산", c="666666", sz=9)
+put(s, f"G{RT['ev']}", "회수 가치는 회수 비용, 차입금, 리스와 퇴직급여를 먼저 차감하고 남은 금액이 Sponsor에게 귀속. 위 순서대로 계산", c="666666", sz=9); put(s, f"G{RT['ca']}", "국내외 현금을 매수자가 전액 인정한다고 가정. 최소 운영현금을 포함하는 이유와 할인 민감도는 Sensitivity 10, 11번 표", c="666666", sz=9); put(s, f"G{RT['cx']}", "보유 중 배당에는 배당 시점의 원천세만, 회수 시 남은 잔액에는 회수 시점의 원천세만 적용해 겹치지 않음", c="666666", sz=9)
 r += 1; put(s, f"B{r}", "날짜별 현금흐름", b=True); r += 1; head(s, r, ["일자", "3년 보유", "5년 보유", "7년 보유"]); r += 1; f0 = r
 for t in range(8):
     put(s, f"B{r}", f"=EDATE({a('d_close')},{12 * t})", DT, al="left")
@@ -685,7 +721,7 @@ irow("un", "무차입 IRR (기본 시나리오)", "같은 가격을 전액 자�
 
 # ───────── Value_Creation
 s = "Value_Creation"; title(s, "투자수익 발생 원인", "억원. 선택 시나리오와 보유기간. 매출, 마진, 배수 순서로 계산해 상호작용 효과는 뒤 항목에 포함"); V = {}; r = 4; E_ = ENG_R["sel"]
-head(s, r, ["계산 기준", "9월 말 (인수가 기준)", "회수 시점"]); r += 1
+head(s, r, ["계산 기준", "9월 말 (시장 EV 기준)", "회수 시점"]); r += 1
 def vr(k, l, f1, f2, fmt=N1):
     global r
     put("Value_Creation", f"B{r}", l); V[k] = r
@@ -697,19 +733,22 @@ vr("rev", "매출 (LTM 26.9 / 회수 연도)", hs("rev"), f"CHOOSE({a('hold')},"
 r += 1; head(s, r, ["기여 항목", "억원", "비중", "계산"]); r += 1; v0 = r
 VL = [("v_rev", "매출 성장", f"(D{V['rev']}-C{V['rev']})*C{V['mg']}*C{V['m']}", "매출 변화 × 인수 마진 × 인수 배수"), ("v_mg", "EBITDA 마진 변화", f"D{V['rev']}*(D{V['mg']}-C{V['mg']})*C{V['m']}", "회수 매출 × 마진 변화 × 인수 배수"), ("v_m", "배수 변화", f"D{V['rev']}*D{V['mg']}*(D{V['m']}-C{V['m']})", "회수 EBITDA × 배수 변화"),
       ("v_pre", "종결 전 9개월 현금 증가", f"{z('dnc')}-{ca('ldy')}-{ca('ldya')}-{z('adj')}", "고정 지분대금이라 인수자에게 귀속되는 몫. 배당 차감 후, 대여금 회수 제외"), ("v_loan", "관계사 대여금 회수", f"{ca('ldy')}+{ca('ldya')}+INDEX(Returns!$C${RT['aj']}:$E${RT['aj']},1)", "늘어난 현금에서 회수 EV 차감액을 뺀 순효과"),
-      ("v_op", "인수 후 영업현금흐름", f"{sumh('op')}+{sumh('sv')}", "연결 CFADS 합계. 차입금 상환은 이 현금의 사용처이므로 따로 더하지 않음"), ("v_int", "이자비용과 이자수익", f"{sumh('itl')}+{sumh('ircf')}+SUMPRODUCT((COLUMN(Fin_Statements!$G${FS['inc']}:$M${FS['inc']})-6<={a('hold')})*Fin_Statements!$G${FS['inc']}:$M${FS['inc']})", ""), ("v_wht", "해외 배당 원천세와 관계사 지원", f"{sumh('wht')}-{hh('X')}*{a('wht')}-{a('lend')}*{a('hold')}", "회수 시점 해외 현금의 원천세 포함"), ("v_side", "관계사 자산 별도 평가", f"INDEX(Returns!$C${RT['sd']}:$E${RT['sd']},1)", "기본 0"),
+      ("v_op", "인수 후 영업현금흐름", f"{sumh('op')}+{sumh('sv')}", "연결 CFADS 합계. 차입금 상환은 이 현금의 사용처이므로 따로 더하지 않음"), ("v_int", "이자비용과 이자수익", f"{sumh('itl')}+{sumh('ircf')}+SUMPRODUCT((COLUMN(Fin_Statements!$G${FS['inc']}:$M${FS['inc']})-6<={a('hold')})*Fin_Statements!$G${FS['inc']}:$M${FS['inc']})", ""), ("v_wht", "해외 배당 원천세와 관계사 지원", f"{sumh('wht')}-{hh('X')}*{a('wht')}-{a('lend')}*{a('hold')}", "회수 시점 해외 현금의 원천세 포함"), ("v_disc", "회수 시 현금 할인", f"-{hh('X')}*(1-{a('wht')})*{a('fxd')}-(1-{a('mrec')})*{ca('mind')}", "기본 0"), ("v_side", "관계사 자산 별도 평가", f"INDEX(Returns!$C${RT['sd']}:$E${RT['sd']},1)", "기본 0"),
       ("v_fee", "거래비용과 금융수수료", f"-{z('u_fee')}-{z('u_ff')}", "종결 시 지출"), ("v_ex", "회수 비용", f"-Case_Engine!{xc('cost')}{E_}", "")]
 for k, l, f, w in VL: put(s, f"B{r}", l); put(s, f"C{r}", "=" + f, N1); put(s, f"E{r}", w, c="666666", sz=9); V[k] = r; r += 1
 put(s, f"B{r}", "합계", b=True); put(s, f"C{r}", f"=SUM(C{v0}:C{r - 1})", N1, b=True); V["tot"] = r
 for i in range(v0, r + 1): put(s, f"D{i}", f"=C{i}/$C${r}", P1)
 total(s, r, 2, 5); r += 1
 put(s, f"B{r}", "Sponsor 회수금액 - 자기자본"); put(s, f"C{r}", f"=Case_Engine!{xc('xEQ')}{E_}-Case_Engine!{ic('eq')}{E_}", N1); V["ref"] = r; r += 1; put(s, f"B{r}", "차이"); put(s, f"C{r}", f"=C{r - 2}-C{r - 1}", N2); V["diff"] = r; r += 2
-sec(s, r, "참고: 보유기간 중 현금의 사용"); r += 1
+sec(s, r, "참고: 어느 EV와 비교하는지에 따른 차이"); r += 1
+for k, l, f in [("ev_a", "회수 EV - 평가기준일 시장 EV", f"D{V['ev']}-C{V['ev']}"), ("ev_b", "회수 EV - 종결 시점 인수 EV", f"D{V['ev']}-{z('evc')}"), ("ev_c", "시장 EV - 종결 시점 인수 EV (종결 전 순현금 증가)", f"C{V['ev']}-{z('evc')}")]: put(s, f"B{r}", l); put(s, f"C{r}", "=" + f, N1); V[k] = r; r += 1
+r += 1; sec(s, r, "참고: 보유기간 중 현금의 사용"); r += 1
 for k, l, f in [("m_c0", "종결 시점 보유현금", f"{ca('domc')}+{ca('forc')}"), ("m_tl", "텀론 상환", f"-({sumh('mand')}+{sumh('sw')})"), ("m_c1", "회수 시점 보유현금", hh("cash"))]: put(s, f"B{r}", l); put(s, f"C{r}", "=" + f, N1); V[k] = r; r += 1
+put(s, f"B{r}", f"기업가치 변화는 시장 EV와 회수 EV의 차이. 종결 시점 인수 EV와 비교하면 회수 EV가 더 크며, 그 차이는 종결 전에 쌓인 현금과 디와이 대여금 회수로 위 표에 따로 표시", c="666666", sz=9); r += 1
 put(s, f"B{r}", "종결 시점 보유현금은 인수대금에 이미 포함된 자산이므로 가치 창출로 계산하지 않음. 추가 자기자본이 필요한 시나리오에서는 이 표를 쓰지 않음", c="666666", sz=9); widths(s, {"B": 40, "C": 20, "D": 16, "E": 70}); MAP["VC"] = V
 
 # ───────── Screening
-s = "Screening"; title(s, "인수 대상 후보 비교", "억원. 비교기업은 2025년 사업보고서와 2026년 3분기 분기보고서의 연결재무제표에서 직접 계산. 주가는 2026년 12월 23일 종가"); r = 4
+s = "Screening"; title(s, "인수 대상 후보 비교", "억원. 비교기업은 2025년 사업보고서와 2026년 3분기 분기보고서의 연결재무제표에서 직접 계산. 주가는 2026년 12월 23일 종가이며 KRX 원자료와는 대조하지 못함"); r = 4
 HD = ["기업", "코드", "사업", "주가 (원)", "유통주식 (백만주)", "시가총액", "차입금과 리스", "비지배지분", "현금과 유동금융상품", "EV", "LTM 매출", "LTM EBITDA", "EV/EBITDA", "LTM 잉여현금흐름", "총차입금/EBITDA", "영업이익 2023", "영업이익 2024", "영업이익 2025", "판단", "접수번호"]
 head(s, r, HD); r += 1; SR0 = r
 put(s, f"B{r}", "디와이파워", b=True); put(s, f"C{r}", "210540"); put(s, f"D{r}", "건설기계용 유압실린더")
@@ -722,7 +761,7 @@ for p in PE:
     for c, f, m in (("G", f"=E{r}*F{r}/100", N0), ("K", f"=G{r}+H{r}+I{r}-J{r}", N0), ("N", f"=K{r}/M{r}", X2), ("P", f"=H{r}/M{r}", X1)): put(s, f"{c}{r}", f, m)
     put(s, f"T{r}", p["verdict"], sz=9); put(s, f"U{r}", " / ".join(p["rcp"]), sz=9); r += 1
 r += 1
-for l in ["EBITDA = 영업이익 + 유무형자산과 사용권자산 상각비. LTM = 2025년 + 2026년 1~9월 - 2025년 1~9월. 잉여현금흐름 = 영업활동현금흐름 - 유형자산 취득 (이 표에서만 쓰는 단순 정의이며 Historical의 잉여현금흐름은 무형자산, 보조금, 리스료를 더 반영)", "EV = 시가총액 (자기주식 제외) + 차입금, 사채, 리스부채 + 비지배지분 - 현금 - 유동 금융상품. 퇴직급여는 디와이파워의 시장 EV (Sources_Uses)에만 포함해 배수가 소폭 다름. 삼익THK는 리스부채가 별도 표시되지 않아 제외했고 이익이 급감해 배수에 의미가 없음", "파란 글씨는 공시 금액을 직접 넣은 셀. 여섯 회사 모두 매각 의사나 매각 절차가 확인된 것은 아님"]: put(s, f"B{r}", l, c="666666", sz=9); r += 1
+for l in ["EBITDA = 영업이익 + 유무형자산과 사용권자산 상각비. LTM = 2025년 + 2026년 1~9월 - 2025년 1~9월. 잉여현금흐름 = 영업활동현금흐름 - 유형자산 취득 (이 표에서만 쓰는 단순 정의이며 Historical의 잉여현금흐름은 무형자산, 보조금, 리스료를 더 반영)", "EV = 시가총액 (자기주식 제외) + 차입금, 사채, 리스부채 + 비지배지분 - 현금 - 유동 금융상품. 여섯 회사 모두 퇴직급여를 넣지 않은 비교기업용 정의. 거래분석용 시장 EV (Sources_Uses)는 여기에 디와이파워의 세후 순확정급여부채를 더한 값이라 약 5억원 큼. 삼익THK는 리스부채가 별도 표시되지 않아 제외했고 이익이 급감해 배수에 의미가 없음", "파란 글씨는 공시 금액을 직접 넣은 셀. 여섯 회사 모두 매각 의사나 매각 절차가 확인된 것은 아님"]: put(s, f"B{r}", l, c="666666", sz=9); r += 1
 r += 1; sec(s, r, "참고 거래사례"); r += 1; head(s, r, ["시점", "대상", "인수자", "유형", "규모", "EV/LTM EBITDA", "설명"]); r += 1; DR0 = r
 for row in DL["rows"]:
     for i, v in enumerate(row[:7]): put(s, f"{L(2 + i)}{r}", "미확인" if v is None else v, X1 if i == 5 else None, c=BLUE if isinstance(v, float) else None, al="right" if i == 5 else None, sz=10 if i < 6 else 9)
@@ -745,6 +784,9 @@ ck("텀론: 최초 금액 - 상환 = 기말", f"{z('tl')}+SUM(Debt!D{pos['mand']
 e = ENG_R["sel"]; ck("Case_Engine 현금 = Debt 현금 (7년차)", f"Case_Engine!{ec('U', 7)}{e}+Case_Engine!{ec('Lk', 7)}{e}+Case_Engine!{ec('X', 7)}{e}-Debt!J{pos['cash']}"); ck("Case_Engine 회수금액 = Returns 회수금액", f"Case_Engine!{xc('xEQ')}{e}-IF({a('hold')}=3,Returns!C{RT['x']},IF({a('hold')}=5,Returns!D{RT['x']},Returns!E{RT['x']}))"); ck("XIRR = MOIC 연환산 (3, 5, 7년)", "+".join(f"IF(ISNUMBER(Returns!{c}{RT['irr']}),ABS(Returns!{c}{RT['irr']}-Returns!{c}{RT['irr2']}),0)" for c in "CDE"), 0.0001)
 ck("민감도 표의 가운데 값이 서로 같음", f"IF(ISNUMBER(Sensitivity!F{SE['g1'] + 3}),Sensitivity!F{SE['g1'] + 3}-Sensitivity!F{SE['g2'] + 3},IF(ISNUMBER(Sensitivity!F{SE['g2'] + 3}),1,0))", 0.0001); ck("가격이 오르면 기본 IRR이 낮아짐 (사다리 역전 수)", f"SUMPRODUCT(ISNUMBER(Sensitivity!G{SE['pl'] + 1}:G{SE['pl'] + 7})*ISNUMBER(Sensitivity!G{SE['pl']}:G{SE['pl'] + 6})*(Sensitivity!G{SE['pl'] + 1}:G{SE['pl'] + 7}>=Sensitivity!G{SE['pl']}:G{SE['pl'] + 6}))", 0); ck("가치 기여 합계 = 회수금액 - 자기자본", f"IF(OR(Case_Engine!{xc('xC')}{e}>0.0001,Case_Engine!{xc('xEQ')}{e}<=0,{AC(3, acn)}>0),0,Value_Creation!C{V['diff']})")
 for k, l, *_ in COND: ck(f"최대가격 재입력 IRR이 목표 이상: {l}", f"IF(ISNUMBER(Max_Bid!J{MB['c'][k]}),MIN(0,Max_Bid!J{MB['c'][k]}-{a('target')}),IF(Max_Bid!C{MB['c'][k]}<1,0,1))", 0.0001)
+ck("해외 현금 할인별 최대가격 재입력 IRR이 목표 이상", "+".join(f"MIN(0,Sensitivity!J{SE['fx'] + i}-{a('target')})" for i in range(4)), 0.0001)
+ck("복합 제약 참고 텀론과 가격 재입력: 약정 충족, 목표 IRR", f"IF(AND(Cash_Access!J{MAP['CX7']['rp1']}=\"충족\",Cash_Access!J{MAP['CX7']['rp2']}=\"충족\"),MIN(0,Cash_Access!E{MAP['CX7']['rp1']}-{a('target')}),1)", 0.0001)
+ck("비교기업용 EV = Screening의 디와이파워 EV", f"{z('evs')}-Screening!K{SR0}")
 CK1 = r - 1; put(s, f"B{r + 1}", "종합", b=True); put(s, f"E{r + 1}", f"=IF(COUNTIF(E5:E{CK1},\"통과\")=ROWS(E5:E{CK1}),\"모두 통과\",\"확인 필요\")", b=True, al="center"); CKT = f"Checks!$E${r + 1}"; MAP["CK"] = [5, CK1, r + 1]
 WS[s].conditional_formatting.add(f"E5:E{r + 1}", CellIsRule(operator="equal", formula=['"확인 필요"'], font=Font(color="FFFFFF", bold=True), fill=PatternFill("solid", bgColor=BUR))); widths(s, {"B": 66, "C": 18, "D": 12, "E": 14})
 
@@ -757,14 +799,14 @@ widths(s, {"B": 8, "C": 30, "D": 52, "E": 12, "F": 12, "G": 60, "H": 70})
 
 # ───────── Summary
 s = "Summary"; title(s, "디와이파워 (210540) 가상 인수검토 요약", "공개자료 기반 개인 가상 인수검토 프로젝트. 실제 매각, 인수금융 확약, 투자위원회 승인과 무관. 억원, 원"); SM = {}
-put(s, "B3", f"=\"선택: \"&INDEX(Assumptions!$C${SN0}:$C${SN0 + NS - 1},{a('sel')})&\", 보유 \"&{a('hold')}&\"년, 현금 이전 조건 '\"&INDEX(Assumptions!$B${ACC0}:$B${ACC0 + 5},{acn})&\"'\"", b=True); r = 5
+put(s, "B3", f"=\"선택: \"&INDEX(Assumptions!$C${SN0}:$C${SN0 + NS - 1},{a('sel')})&\", 보유 \"&{a('hold')}&\"년, 현금 이전 조건 '\"&INDEX(Assumptions!$B${ACC0}:$B${ACC0 + len(CA['cases']) - 1},{acn})&\"'\"", b=True); r = 5
 E_ = ENG_R["sel"]; st = f"Case_Engine!{xc('bin')}{E_}"; ir = f"Case_Engine!{xc('irr')}{E_}"
 sec(s, r, "투자 판단"); r += 1; SM["d0"] = r
-fin = f"IF({CKT}<>\"모두 통과\",\"모델 검증 확인 필요\",IF({a('offer')}>{AS['cap_irr']},\"인수하지 않음: 목표 수익률 상한 초과\",IF({a('offer')}>{AS['cap_eff']},\"인수 보류: 현금 이전 제약을 감안한 실질 상한 초과\",IF({st}<>\"충족\",\"추진 불가: 선택 조건에서 약정 위반 또는 추가자본 필요\",\"조건부 추진 가능: 실질 상한 이내\"))))"
-for k, l, f, w in [("verdict", "가격 판단", fin, "기본, 약세 시나리오와 현금 이전 조건 1~5의 가격 상한을 적용. 상한 이내라도 선택 조건에서 약정을 어기면 추진 불가"), ("state", "선택 시나리오의 상태", f"IF({st}=\"추가자본 필요\",\"추가 자기자본 필요: 정상 투자안 아님\",IF({st}=\"약정 위반\",\"약정 위반: 유예나 리파이낸싱 필요\",IF({ir}<{a('target')},\"약정 충족, 목표 수익률 미달\",\"약정 충족, 목표 수익률 달성\")))", "아래 수치에 적용된 시나리오의 결과"), ("chk", "모델 검증", CKT, "Checks 시트")]:
+fin = f"IF({CKT}<>\"모두 통과\",\"모델 검증 확인 필요\",IF({a('offer')}>{AS['cap_irr']},\"인수하지 않음: 목표 수익률 상한 초과\",IF({a('offer')}>{AS['cap_eff']},\"인수 보류: 개별 현금 이전 제약 기준 실질 상한 초과\",IF({st}<>\"충족\",\"추진 불가: 선택 조건에서 약정 위반 또는 추가자본 필요\",\"조건부 추진 가능: 실질 상한 이내\"))))"
+for k, l, f, w in [("verdict", "가격 판단", fin, "기본, 약세 시나리오와 현금 이전 조건 1~5를 하나씩 적용한 가격 상한을 사용. 복합 제약은 별도 스트레스. 상한 이내라도 선택 조건에서 약정을 어기면 추진 불가"), ("state", "선택 시나리오의 상태", f"IF({st}=\"추가자본 필요\",\"추가 자기자본 필요: 정상 투자안 아님\",IF({st}=\"약정 위반\",\"약정 위반: 유예나 리파이낸싱 필요\",IF({ir}<{a('target')},\"약정 충족, 목표 수익률 미달\",\"약정 충족, 목표 수익률 달성\")))", "아래 수치에 적용된 시나리오의 결과"), ("chk", "모델 검증", CKT, "Checks 시트")]:
     put(s, f"B{r}", l, b=True); put(s, f"C{r}", "=" + f, b=True, c=BUR if k != "chk" else None); put(s, f"G{r}", w, c="666666", sz=9); SM[k] = f"C{r}"; r += 1
 r += 1; head(s, r, ["가격과 기업가치", "값", None, "선택 시나리오의 수익률과 위험", "값"]); r += 1
-LFT = [("offer", "주당 인수가격 (검토 가격, 원)", of, N0), ("eq", "지분 100% 인수대금", z("eq"), N0), ("evm", "평가기준일 시장 EV ÷ LTM EBITDA", z("mm"), X2), ("evc", "종결 시점 인수 EV", z("evc"), N0), ("emc", "종결 EV ÷ 종결 LTM EBITDA", z("emc"), X2), ("xm", "회수 EV/EBITDA (별도 입력)", a("xm"), X2), ("tl", "선순위 텀론", z("tl"), N0), ("lv", "텀론 ÷ LTM EBITDA", z("lv1"), X2), ("spe", "Sponsor 자기자본", z("spe"), N0), ("cap_irr", "목표 수익률 상한 (원)", AS["cap_irr"], N0), ("cap_eff", "실질 상한 (원)", AS["cap_eff"], N0), ("capp", "실질 상한의 프리미엄", f"{AS['cap_eff']}/{a('px0')}-1", P1)]
+LFT = [("offer", "주당 인수가격 (검토 가격, 원)", of, N0), ("eq", "지분 100% 인수대금", z("eq"), N0), ("evm", "평가기준일 시장 EV ÷ LTM EBITDA", z("mm"), X2), ("evc", "종결 시점 인수 EV", z("evc"), N0), ("emc", "종결 EV ÷ 종결 LTM EBITDA", z("emc"), X2), ("xm", "회수 EV/EBITDA (별도 입력)", a("xm"), X2), ("tl", "선순위 텀론", z("tl"), N0), ("lv", "텀론 ÷ LTM EBITDA", z("lv1"), X2), ("spe", "Sponsor 자기자본", z("spe"), N0), ("cap_irr", "목표 수익률 상한 (원)", AS["cap_irr"], N0), ("cap_eff", "실질 상한, 개별 제약 기준 (원)", AS["cap_eff"], N0), ("capp", "실질 상한의 프리미엄", f"{AS['cap_eff']}/{a('px0')}-1", P1)]
 RGT = [("irr", "IRR", ir, P1), ("moic", "MOIC", f"Case_Engine!{xc('moic')}{E_}", X2), ("un", "무차입 IRR", f"Case_Engine!{xc('irr')}{ENG_R['unsel']}", P1), ("tgt", "목표 IRR", a("target"), P1), ("mind", "최소 DSCR (SPC 이전 가능 현금)", f"Case_Engine!{xc('mind')}{E_}", X2), ("fb", "첫 약정 위반", f"Case_Engine!{xc('fb')}{E_}", yr_), ("xC", "추가 자기자본 필요액", f"Case_Engine!{xc('xC')}{E_}", N0), ("b", "기본 IRR (5년)", f"Sensitivity!G{SE['sc']}", P1), ("bear", "약세 IRR (5년)", f"Sensitivity!G{SE['sc'] + 1}", P1), ("stress", "스트레스 IRR (5년)", f"Sensitivity!G{SE['sc'] + 3}", P1), ("sst", "스트레스 상태", f"Sensitivity!M{SE['sc'] + 3}", None), ("s1", "약정 위반이 시작되는 EBITDA 감소율", f"Sensitivity!C{SE['rs_cov']}", P1)]
 for (k1, l1, f1, m1), (k2, l2, f2, m2) in zip(LFT, RGT): put(s, f"B{r}", l1); put(s, f"C{r}", "=" + f1, m1, b=True); put(s, f"E{r}", l2); put(s, f"F{r}", "=" + f2, m2, b=True, al="right"); SM[k1], SM["R_" + k2] = f"C{r}", f"F{r}"; r += 1
 r += 1; head(s, r, ["실적과 전망", "2024A", "2025A", "LTM 26.9A"] + PER[:6]); r += 1; SM["t0"] = r
@@ -784,7 +826,7 @@ r += 1
 for c, t in ((BLUE, "파란 글씨: 직접 입력한 값"), (INK, "검은 글씨: 같은 시트의 수식"), (GREEN, "초록 글씨: 다른 시트를 참조하는 수식")): put(s, f"B{r}", t, c=c); r += 1
 widths(s, {"B": 42, "C": 16, "D": 13, "E": 38, **{L(i): 15 for i in range(6, 12)}}); MAP["SM"] = SM
 
-MAP.update(AS=AS, OP=OP, NW=NW, CX=CX, SU=SU, ENG={str(k): v for k, v in ENG_R.items()}, IC={k: ic(k) for k in IN + CL}, XC={k: xc(k) for k in XF}, EC={k: [ec(k, t) for t in range(1, 8)] for k in FD}, NS=NS, SN0=SN0, ACC0=ACC0, DR=DR, C0=[c0(i) for i in range(1, NS + 1)], E=[E1, E2, E3], DRN=len(DL["rows"]), CATS=[row[0] for row in CA["cases"]])
+MAP.update(XOV=XOV, AS=AS, OP=OP, NW=NW, CX=CX, SU=SU, ENG={str(k): v for k, v in ENG_R.items()}, IC={k: ic(k) for k in IN + CL}, XC={k: xc(k) for k in XF}, EC={k: [ec(k, t) for t in range(1, 8)] for k in FD}, NS=NS, SN0=SN0, ACC0=ACC0, DR=DR, C0=[c0(i) for i in range(1, NS + 1)], E=[E1, E2, E3], DRN=len(DL["rows"]), CATS=[row[0] for row in CA["cases"]])
 for ws in wb:
     ws.sheet_properties.tabColor = {"Summary": BUR, "Assumptions": "0000FF"}.get(ws.title, GRY if ws.title in ("Case_Engine", "Solver", "Raw_Data", "Sources", "Operating_Model", "NWC", "CAPEX_DA", "Fin_Statements", "Checks") else INK)
     ws.page_setup.orientation = "landscape"; ws.page_setup.fitToWidth = 1; ws.page_setup.fitToHeight = 0; ws.sheet_properties.pageSetUpPr.fitToPage = True
