@@ -80,6 +80,22 @@ def test_effective_cap_meets_all_conditions():
     assert not all(m.ok_irr(m.lbo(A, F, 1, price=R.CAP + 100, acc=a), .2) for a in range(1, 6))
 
 
+def test_combined_restriction_is_separate_stress():
+    """국내 이전 절반과 해외 배당 중단이 겹치면 실질 상한에서도 성립하지 않고, 참고 텀론과 가격에서는 조건을 지킨다."""
+    for s in (1, 2):
+        r = m.lbo(A, F, s, price=R.CAP, acc=7)
+        assert r["cure"] > 0 and r["breach"] == 1 and abs(r["cure"] - R.cx7(f"c{s}", "I")) < .01
+        assert m.ok_cov(m.lbo(A, F, s, price=R.cx7("p"), debt=R.cx7("d"), acc=7))
+    assert m.ok_irr(m.lbo(A, F, 1, price=R.cx7("p"), debt=R.cx7("d"), acc=7), .2)
+
+
+def test_exit_cash_discount_applies_once():
+    """할인은 회수 시 남은 해외 현금에만 적용되고 보유 중 상환과 약정에는 영향을 주지 않는다."""
+    a, b = m.lbo(A, F), m.lbo(A, F, fxd=.5)
+    x = a["rows"][4]["X"] * (1 - A["cash"]["wht"])
+    assert abs(a["exit_eq"] - b["exit_eq"] - x / 2) < 1e-6 and a["mind"] == b["mind"] and a["rows"] == b["rows"]
+
+
 def test_exit_multiple_is_independent_of_price():
     assert m.lbo(A, F, price=8000)["exit_ev"] == m.lbo(A, F, price=15000)["exit_ev"]
 
@@ -103,9 +119,11 @@ def test_deliverables_agree(pages):
             assert k in t, (doc, k)
         assert "·" not in t, doc
         assert "조건부추진" not in t, doc
+        for k in (R.n(R.cx7("d")) + "억원", R.n(R.cx7("p")) + "원", R.p(R.fxs(2, "F")), R.n(R.fxs(2, "I") // 100 * 100)):
+            assert k in t, (doc, k)
 
 
 def test_readme_agrees():
     t = (ROOT / "README.md").read_text(encoding="utf-8")
-    for k in [f"{R.n(R.CAP_IRR)}원", f"{R.n(R.CAP)}원", R.p(R.ret("irr")), f"{R.ret('mo'):.2f}배", R.n(R.su("evc")) + "억원", R.n(R.su("tl")) + "억원", R.n(R.su("spe")) + "억원"]:
+    for k in [f"{R.n(R.CAP_IRR)}원", f"{R.n(R.CAP)}원", R.p(R.ret("irr")), f"{R.ret('mo'):.2f}배", R.n(R.su("evc")) + "억원", R.n(R.su("tl")) + "억원", R.n(R.su("spe")) + "억원", R.n(R.cx7("d")) + "억원", R.n(R.cx7("p")) + "원", R.p(R.fxs(2, "F"))]:
         assert k in t, k
